@@ -131,15 +131,46 @@ g.step(20);
 t.ok(g.get("e_x", 0) !== tx0, "Melbourne taxis cruise along highway");
 shot("10_ch3_highway");
 
-// 11b. Verify Bosses 1, 2, 3 (Mech, Jet Ski, Sniper Kooky) & Pier Trench
+// 11b. Verify Bosses 1, 2, 3 (Mech, Jet Ski, Sniper Kooky) & Pier Trench + active projectiles!
+// Regression check: alert a guard on Stage 1-2 and let it fire bullets without freezing!
+warpToRoom(1);
+g.set("px", g.get("e_x", 0));
+g.set("py", g.get("e_y", 0));
+let sawBullet = false;
+for (let f = 0; f < 100; f++) {
+  g.set("p_hp", 5);
+  g.step(1);
+  if (g.get("pr_on", 0) || g.get("pr_on", 1)) sawBullet = true;
+}
+t.ok(sawBullet, "alerted guard fires bullets cleanly without freezing");
+
 warpToRoom(2);
 t.ok(g.get("b_type") === 1 && g.get("b_conduits") === 3, "Boss 1: Perimeter Walker Mech active with 3 conduits");
+let sawMortar = false;
+for (let f = 0; f < 140; f++) {
+  g.set("p_hp", 5);
+  g.step(1);
+  if (g.get("pr_on", 0)) sawMortar = true;
+}
+t.ok(sawMortar, "Boss 1 Mech fires mortars cleanly without freezing");
+
 warpToRoom(5);
 t.ok(g.get("b_type") === 2, "Boss 2: Park Ranger Jet Ski active");
+let sawMine = false;
+for (let f = 0; f < 120; f++) {
+  g.set("p_hp", 5);
+  g.step(1);
+  if (g.get("pr_on", 0)) sawMine = true;
+}
+t.ok(sawMine, "Boss 2 Jet Ski drops mines cleanly without freezing");
 g.hold(0, [B.BUTTON_B]); g.step(24); g.hold(0, []); g.step(3);
 t.ok(g.get("b_vent") > 0, "Electro-Sonar forces Jet Ski overheat stall");
+
 warpToRoom(8);
 t.ok(g.get("b_type") === 3, "Boss 3: Sniper Kooky active");
+g.step(120);
+t.ok(g.get("state") === 2, "Boss 3 Sniper Kooky runs 120f cleanly");
+
 warpToRoom(10);
 t.ok(g.get("room") === 10 && g.get("e_type", 0) === 4, "Room 4-2 Pier Shark Trench has patrolling sharks");
 

@@ -17,13 +17,18 @@ game_init:
     rts
 
 ; -----------------------------------------------------------------------------
-; set_song: play song A only if not already playing
+; set_song: play song A only if not already playing (preserves X)
 ; -----------------------------------------------------------------------------
 set_song:
     cmp cur_song
     beq @same
     sta cur_song
+    txa
+    pha
+    lda cur_song
     jsr play_song
+    pla
+    tax
 @same:
     rts
 

@@ -1077,39 +1077,39 @@ draw_boss_sprite:
     rts
 
 ; -----------------------------------------------------------------------------
-; draw_projectiles
+; draw_projectiles (preserve loop index in Y because spr clobbers X!)
 ; -----------------------------------------------------------------------------
 draw_projectiles:
-    ldx #0
+    ldy #0
 @lp:
-    lda pr_on,x
+    lda pr_on,y
     beq @nxt
-    lda pr_x,x
+    lda pr_x,y
     sta spr_x
-    lda pr_y,x
+    lda pr_y,y
     sta spr_y
-    lda pr_type,x
+    lda pr_type,y
     cmp #2
     beq @mine
     cmp #3
     beq @mortar
     lda #SPR_VISION
-    ldy #1
+    ldx #1
     bne @put
 @mine:
     lda #SPR_MINE
-    ldy #1
+    ldx #1
     bne @put
 @mortar:
     lda #SPR_MORTAR
-    ldy #3
+    ldx #3
 @put:
     sta spr_t
-    sty spr_a
-    jsr spr
+    stx spr_a
+    jsr spr                     ; spr preserves Y, clobbers X
 @nxt:
-    inx
-    cpx #MAX_PROJ
+    iny
+    cpy #MAX_PROJ
     bne @lp
     rts
 
