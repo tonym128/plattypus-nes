@@ -1,0 +1,8 @@
+{
+  "name": "plattypus-tests",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "jsnes": "^2.1.0"
+  }
+}

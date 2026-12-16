@@ -1,0 +1,9 @@
+gen/
+game.o
+game.map
+game.dbg
+plattypus.lbl
+plattypus.nes
+tests/node_modules/
+tests/shots/
+tools/__pycache__/
